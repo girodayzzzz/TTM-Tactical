@@ -1,1 +1,18 @@
-{"name":"TTM WARGRID","short_name":"WARGRID","start_url":"./","display":"standalone","background_color":"#111713","theme_color":"#111713"}
+{
+  "name": "TTM WARGRID",
+  "short_name": "WARGRID",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#111713",
+  "theme_color": "#111713",
+  "id": "./",
+  "scope": "./",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
