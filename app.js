@@ -1,0 +1,1 @@
+for(const el of document.querySelectorAll('input[type=checkbox]')){try{el.checked=localStorage.getItem(el.id)==='true';el.addEventListener('change',()=>{try{localStorage.setItem(el.id,String(el.checked))}catch{}})}catch{}}if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
