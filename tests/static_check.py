@@ -1,0 +1,36 @@
+from pathlib import Path
+from html.parser import HTMLParser
+import json
+from urllib.parse import urlsplit
+
+class Page(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.csp = ""
+        self.assets = []
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        assert not any(k.startswith("on") for k in a), "Inline event handler"
+        if tag == "meta" and a.get("http-equiv", "").lower() == "content-security-policy":
+            self.csp = a.get("content", "")
+        if tag == "script":
+            assert a.get("src"), "Inline script"
+            self.assets.append(a["src"])
+        if tag == "link" and a.get("rel") in ("stylesheet", "manifest"):
+            self.assets.append(a["href"])
+
+page = Page()
+html = Path("index.html").read_text()
+page.feed(html)
+for directive in ("default-src 'self'", "script-src 'self'", "object-src 'none'", "base-uri 'none'"):
+    assert directive in page.csp.split("; ") , directive
+for asset in page.assets:
+    u = urlsplit(asset)
+    assert not u.scheme and not u.netloc and not asset.startswith("/"), asset
+    assert Path(asset).is_file(), asset
+assert "Alert coverage unavailable" in html
+assert "not an official warning system" in html
+manifest = json.loads(Path("manifest.webmanifest").read_text())
+assert manifest["start_url"] == "./"
+assert manifest["display"] == "standalone"
+print("Static safety baseline passed")
