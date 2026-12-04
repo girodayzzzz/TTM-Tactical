@@ -1,0 +1,22 @@
+name: WARGRID validation
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Validate JavaScript and manifest
+        run: |
+          node --check app.js
+          node --check sw.js
+          python3 -m json.tool manifest.webmanifest > /dev/null
+      - name: Verify static safety baseline
+        run: python3 tests/static_check.py
