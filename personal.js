@@ -39,7 +39,7 @@ const clockCards=[['UTC','UTC'],['Ljubljana','Europe/Ljubljana'],['Berlin','Euro
 function renderClocks(){const now=new Date(),z=zone(),parts=P.clockParts(now,z);$('clock-label').textContent=z.replaceAll('_',' ');$('clock-time').textContent=parts.time;$('clock-date').textContent=parts.date;for(const c of clockCards){const out=P.clockParts(now,c.z);c.time.textContent=out.time;c.date.textContent=out.date;}}
 $('clock-zone').addEventListener('change',()=>{W.read().timezone=$('clock-zone').value;W.save();renderClocks();renderCalendar();});
 function syncWorkspace(){resetNote();resetEvent();const saved=W.read().timezone;if(saved&&![...$('clock-zone').options].some(x=>x.value===saved))addZone(saved,saved);$('clock-zone').value=saved;renderNotes();renderCalendar();renderClocks();}
-window.addEventListener('wargrid-workspace-change',syncWorkspace);syncWorkspace();setInterval(()=>{if(!document.hidden&&!$('clock').hidden)renderClocks();},1000);window.addEventListener('wargrid-route-change',e=>{if(e.detail==='clock')renderClocks();if(e.detail==='calendar')renderCalendar();});document.addEventListener('visibilitychange',()=>{if(!document.hidden)renderClocks();});
+window.addEventListener('wargrid-workspace-change',syncWorkspace);syncWorkspace();setInterval(()=>{if(!document.hidden&&!$('clock').hidden&&(!window.WARGRID_lowPower?.()||Math.floor(Date.now()/1000)%15===0))renderClocks();},1000);window.addEventListener('wargrid-route-change',e=>{if(e.detail==='clock')renderClocks();if(e.detail==='calendar')renderCalendar();});document.addEventListener('visibilitychange',()=>{if(!document.hidden)renderClocks();});
 const dlf='https://www.deutschlandradio.de/streamingdienste-100.html',wnyc='https://wnyc.org/audio-other-formats';
 const stations=[
  ['Deutschlandfunk · Germany','https://st01.sslstream.dlf.de/dlf/01/128/mp3/stream.mp3?aggregator=web',dlf],
@@ -60,5 +60,5 @@ audio.addEventListener('playing',()=>{$('radio-status').textContent='Playing liv
 audio.addEventListener('waiting',()=>{if(audio.getAttribute('src'))$('radio-status').textContent='Buffering…';});
 audio.addEventListener('pause',()=>{if(audio.getAttribute('src'))$('radio-status').textContent='Paused.';});
 audio.addEventListener('error',()=>{if(audio.getAttribute('src'))$('radio-status').textContent='Stream unavailable. Open official source or choose another station.';});
-selectRadio();$('radio-status').textContent='Press Play to connect to the selected station.';
+window.addEventListener('wargrid-power-change',e=>{if(e.detail)stopAudio();});selectRadio();$('radio-status').textContent='Press Play to connect to the selected station.';
 })();

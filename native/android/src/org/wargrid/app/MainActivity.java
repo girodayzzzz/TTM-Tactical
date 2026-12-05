@@ -45,6 +45,7 @@ public final class MainActivity extends Activity {
         WebView.setWebContentsDebuggingEnabled(false);
         web.setWebViewClient(new WebViewClient() {
             @Override public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest r) {
+                if(r.isForMainFrame() && r.hasGesture() && "tel:112".equals(r.getUrl().toString())) { try { startActivity(new Intent(Intent.ACTION_DIAL,r.getUrl())); } catch(Exception ignored) {} return true; }
                 return r.isForMainFrame() && external(r.getUrl());
             }
         });

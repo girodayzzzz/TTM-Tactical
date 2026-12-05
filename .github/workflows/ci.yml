@@ -26,6 +26,11 @@ jobs:
           node --check personal-core.js
           node --check release.js
           node --check release-core.js
+          node --check field-core.js
+          node --check field-data.js
+          node --check vault-core.js
+          node --check field.js
+          node --check language.js
           node --test tests/*.test.cjs
           python3 -m json.tool manifest.webmanifest > /dev/null
       - name: Verify static safety baseline
