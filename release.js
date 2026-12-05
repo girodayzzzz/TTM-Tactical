@@ -4,7 +4,7 @@ const R=window.WARGRID_RELEASE,$=id=>document.getElementById(id),installed=R.ins
 let lastAttempt=0,busy=false,known=null;
 const size=n=>n>=1e6?(n/1e6).toFixed(1)+' MB':Math.round(n/1000)+' KB';
 function show(r){known=r;const label=r.build?'Native build '+r.build:'Initial preview 3.2';
-$('apk-download').href=r.apk;$('exe-download').href=r.exe;$('release-checksums').href=r.checksums;$('release-page').href=r.page;
+$('apk-download').href=r.apk;$('exe-download').href=r.exe;$('release-checksums').href=r.checksums;
 $('apk-release').textContent=label+' · '+size(r.apkSize);$('exe-release').textContent=label+' · '+size(r.exeSize);
 const newer=installed&&r.build>installed.build;$('native-update-banner').hidden=!newer;
 if(newer){$('native-update-heading').textContent='Native update available — build '+r.build;$('native-update-text').textContent='Installed '+installed.platform+' build '+installed.build+'. Download the new preview to install manually.';}
