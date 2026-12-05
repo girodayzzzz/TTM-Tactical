@@ -1,7 +1,7 @@
 'use strict';
 (function(root){
 const pages=Object.freeze({
-  home:'Overview', 'emergency-mode':'Emergency mode', offline:'Offline center',medical:'First aid',terrain:'Global relief',space:'Space weather',equipment:'Equipment manager',training:'Training academy',power:'Low power mode',vault:'Secure vault',language:'Language settings',live:'Live center',satellites:'Weather satellites',earth:'Earth imagery',
+  home:'Overview',focus:'Focus console','world-events':'World events','field-log':'Field log',diagnostics:'System diagnostics', 'emergency-mode':'Emergency mode', offline:'Offline center',medical:'First aid',terrain:'Global relief',space:'Space weather',equipment:'Equipment manager',training:'Training academy',power:'Low power mode',vault:'Secure vault',language:'Language settings',live:'Live center',satellites:'Weather satellites',earth:'Earth imagery',
   cameras:'Weather cameras',earthquakes:'Earthquakes',travel:'Road conditions',disasters:'Natural hazards',weather:'Worldwide weather',
   conflicts:'World briefing',emergency:'Emergency directory',checklist:'Readiness',supplies:'Supplies',
   plan:'Preparedness plan',notebook:'Notebook',calendar:'Calendar',clock:'World clock',radio:'Public radio',privacy:'Privacy & backup',downloads:'Install & downloads'
@@ -15,7 +15,7 @@ function show(key,focus=false){
   for(const link of document.querySelectorAll('#workspace-nav [data-route]')){
     if(link.dataset.route===key)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');
   }
-  select.value=key;$('current-page').textContent=pages[key];document.title=pages[key]+' | WARGRID';document.body.classList.toggle('emergency-layout',key==='emergency-mode');root.dispatchEvent(new CustomEvent('wargrid-route-change',{detail:key}));
+  select.value=key;$('current-page').textContent=pages[key];document.title=pages[key]+' | WARGRID';document.body.classList.toggle('emergency-layout',key==='emergency-mode');document.body.classList.toggle('focus-layout',key==='focus');root.dispatchEvent(new CustomEvent('wargrid-route-change',{detail:key}));
   if(focus){window.scrollTo({top:0,behavior:'instant'});const heading=sections.find(p=>p.dataset.page===key)?.querySelector('h1,h2');if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true});}}
 }
 function navigate(key){if(!Object.hasOwn(pages,key))return;if(routeFor(location.href)!==key){const url=new URL(location.href);url.search='';url.searchParams.set('view',key);url.hash='';history.pushState({},'',url);}show(key,true);}

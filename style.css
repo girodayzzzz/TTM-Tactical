@@ -204,3 +204,35 @@ footer{border-top:1px solid var(--line);padding-top:17px;margin-top:28px;color:v
 }
 @media(max-width:360px){.module-tile{padding:9px}.module-tile strong{font-size:14px}.header-right #connection{order:5}.hero .actions .button{font-size:12px}}
 @media print{.hero-art,.module-heading,.module-grid,#module-count,.menu-toggle,.utc-display{display:none!important}body,main,section,.mini{background:white!important;color:black!important;border-color:#ccc!important}.section-head{border-color:#ccc}.eyebrow,h2,h3{color:black!important}}
+
+
+/* V6 Focus Edition: quiet amber night palette, compact optional desktop mode */
+.focus-layout .layout{display:block;max-width:1250px;min-height:0}
+.focus-layout nav,.focus-layout .route-context,.focus-layout .sync-bar,.focus-layout .menu-toggle{display:none}
+.focus-layout main{padding-top:14px}
+.focus-status{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0 24px}
+.focus-status .mini{display:grid;gap:5px;border-top:2px solid #78926e}
+.focus-status strong{font:800 clamp(17px,3vw,30px)/1.25 var(--mono);color:var(--accent);overflow-wrap:anywhere}
+.focus-shortcuts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:9px;margin:12px 0}
+.focus-shortcuts .mini{display:flex;align-items:stretch;gap:8px;flex-direction:column}
+.focus-shortcuts .mini button{font-size:12px;min-height:42px}
+.world-map{border:1px solid var(--border);background:#081715;border-radius:5px;overflow:hidden;margin:14px 0}
+.world-map svg{display:block;width:100%;height:auto}
+.offline-tools{margin:18px 0}
+#field-log-form label{margin:10px 0}
+.night-ui{--bg:#0e0d0a;--panel:#17140e;--surface:#1c1810;--surface-deep:#100e0a;--border:#53462e;--line:#3e3526;--text:#f0e4c7;--muted:#c4b692;--accent:#eeb66a;--field:#cfad74;--amber:#f7c675;background:var(--bg)}
+.night-ui header,.night-ui nav,.night-ui .sync-bar,.night-ui .module-tile,.night-ui .metric,.night-ui .monitor,.night-ui .check-grid label,.night-ui .clock-display,.night-ui .radio-player{background:#1a160e;border-color:var(--border)}
+.night-ui .hero{background:linear-gradient(110deg,#17130e,#2b2213);border-color:#655137}
+.night-ui .hero p:not(.eyebrow){color:var(--muted)}
+.night-ui .hero-art{opacity:.6}
+.night-ui .route-icon{color:var(--field)}
+.night-ui nav a[aria-current=page],.night-ui nav a:hover,.night-ui .module-tile:hover{background:#322619;border-color:var(--accent);color:var(--accent)}
+.night-ui .pill,.night-ui #connection[data-state=online]{background:#221c12;color:var(--accent);border-color:#6c5636}
+.night-ui button,.night-ui .button,.night-ui .file-button{background:#2a2115;border-color:#69553a;color:var(--text)}
+.night-ui button:hover,.night-ui .button:hover,.night-ui .file-button:hover{background:#3c2f1e}
+.night-ui .primary{background:var(--accent);color:#1b1208;border-color:var(--accent)}
+.night-ui input:not([type=checkbox]),.night-ui select,.night-ui textarea{background:#100e0b;border-color:#69583c;color:var(--text)}
+.night-ui .emergency-shortcut,.night-ui .danger,.night-ui .emergency-call{background:#2c1a17;color:#ffd1c9;border-color:#a76b5c}
+@media(min-width:1051px){.compact-ui nav a{min-height:34px;padding-top:6px;padding-bottom:6px}.compact-ui main{padding:15px 20px}.compact-ui .module-tile{min-height:96px;padding-top:10px;padding-bottom:10px}.compact-ui section{padding:18px}.compact-ui .cards,.compact-ui .module-grid{gap:8px}.compact-ui .mini,.compact-ui .metric{padding:11px}.compact-ui .hero{min-height:230px;padding:22px}.compact-ui .hero-art{max-height:200px}}
+@media(max-width:650px){.focus-status{grid-template-columns:repeat(2,minmax(0,1fr))}.focus-status .mini{padding:11px}.focus-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr))}.focus-shortcuts .mini{padding:8px}.focus-shortcuts .button{overflow-wrap:anywhere;font-size:12px;padding:8px 6px}}
+@media print{.world-map,.focus-status,.focus-shortcuts,.offline-tools{break-inside:avoid}.night-ui body,.night-ui section,.night-ui .mini{background:white!important;color:black!important}}

@@ -32,6 +32,8 @@ jobs:
           node --check field.js
           node --check language.js
           node --check ui.js
+          node --check focus-core.js
+          node --check focus.js
           node --test tests/*.test.cjs
           python3 -m json.tool manifest.webmanifest > /dev/null
       - name: Verify static safety baseline
