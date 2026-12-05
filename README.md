@@ -19,3 +19,7 @@ Live center: two direct NOAA weather satellite images, eight public scenic snaps
 External providers require internet and may be unavailable. Weather API is for preview/non-commercial use under provider terms; verify licensing before commercial publication. No automated collection of personal information or precise user location. Device data is not encrypted; do not store sensitive details. Backups are plain JSON.
 
 This is not an official warning system or certified emergency tool. No native APK or Windows installer is released. Native packaging, signing, malware scanning, external-provider checks, and real-device acceptance testing remain required before a production-native release.
+
+### Native clients (3.2 preview)
+
+See [native client documentation](native/README.md) and [official releases](https://github.com/girodayzzzz/TTM-Tactical/releases). Android APK and Windows x64 EXE use the same hosted interface and coordinated 10-minute environmental update windows.
