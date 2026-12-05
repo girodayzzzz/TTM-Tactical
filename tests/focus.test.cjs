@@ -22,3 +22,4 @@ test('quality audit separates excluded, duplicate and outside-window records',()
  assert.deepEqual(F.categoryCounts(q.rows),[['Earthquake',1]]);
  assert.equal(F.filterRecords(q.rows,24,'all','Flood',now).length,0);assert.throws(()=>F.filterRecords(q.rows,24,'all','unsupported',now));
 });
+test('week range preserves older natural hazard observations without coordinates',()=>{const q=F.auditSource('USGS',{features:[feature('day','earthquake',1),feature('week','earthquake',120)]},now);assert.equal(q.rows.length,1);assert.equal(q.weekRows.length,2);assert.equal(F.filterRecords(q.weekRows,168,'all','all',now).length,2);assert.equal(F.combine(q.weekRows,now).length,2);assert.equal(q.weekRows[1].coordinates,undefined);});

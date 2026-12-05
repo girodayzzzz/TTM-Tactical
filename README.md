@@ -1,6 +1,6 @@
 # WARGRID / TTM Tactical
 
-Global preparedness & information workspace, V6.3 Focus Edition preview.
+Global preparedness & information workspace, V6.4 Focus Edition preview.
 
 **Web app:** https://girodayzzzz.github.io/TTM-Tactical/
 
@@ -55,3 +55,9 @@ Rule-based public natural-source audit shows input, accepted, excluded, repeated
 ### V6.3 native signing readiness
 
 Optional persistent Android APK signing with certificate fingerprint checking and Microsoft Artifact Signing support for Windows. Activation requires owner-managed credentials; until then the builds remain previews. See native/README.md.
+
+### V6.4 geography and scenic viewing
+
+World events uses a bundled, generalized Natural Earth 1:110m administrative geography layer (v5.1.2; 177 geometries), with regional map views, optional geographical labels and borders and 24h/48h/7-day natural-hazard windows. Boundaries are illustrative, not navigation or endorsement; no incident-level conflict or protest data. Made with Natural Earth, public domain: https://www.naturalearthdata.com/about/terms-of-use/. Input data: https://github.com/nvkelso/natural-earth-vector/blob/v5.1.2/geojson/ne_110m_admin_0_countries.geojson.
+
+Scenic camera center has country/search filters, refresh and enlarged viewer, plus official provider links when external embedding is not confirmed. No CCTV harvesting. SkylineWebcams permits its official refreshed image embed but restricts external live streams to the camera owner. NPS imagery endpoints returned HTTP 403 from the verification environment for additional Glacier views; only provider links were added for them. Skyline landscape page is linked because the official embed code could not be retrieved; ARSO Bovec returned an explicit image-unavailable placeholder and was not added.

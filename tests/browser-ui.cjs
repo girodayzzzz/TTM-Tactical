@@ -52,6 +52,14 @@ const base='http://127.0.0.1:8765/';
    await page.locator('#world-reset').click();assert.equal(await page.locator('#world-records .mini').count(),4);
    await page.locator('#world-show-counts').uncheck();assert.equal(await page.locator('#world-map-records text').count(),0);
    await page.locator('#world-show-grid').uncheck();assert.equal(await page.locator('#world-grid-overlay').getAttribute('visibility'),'hidden');
+   await page.locator('#world-window').selectOption('168');assert.equal(await page.locator('#world-records .mini').count(),4);
+   await page.locator('#world-region').selectOption('europe');assert.equal(await page.locator('#world-map-svg').getAttribute('viewBox'),'305 0 215 360');
+   await page.locator('#world-borders').uncheck();assert.equal(await page.locator('#world-country-layer').getAttribute('visibility'),'hidden');
+   await page.locator('#world-reset-view').click();assert.equal(await page.locator('#world-map-svg').getAttribute('viewBox'),'0 0 720 360');
+   await page.goto(base+'?view=cameras');await page.locator('#camera-country').selectOption('Slovenia');assert.equal(await page.locator('#camera-grid .media-card:visible').count(),4);
+   await page.locator('#camera-search').fill('Kredarica');assert.equal(await page.locator('#camera-grid .media-card:visible').count(),2);await fit('camera filters');
+   await page.goto(base+'?view=conflicts');await page.locator('#brief-region').selectOption('Europe');assert.equal(await page.locator('#brief-list .mini').count(),3);
+
    await page.goto(base+'?view=data-quality');await page.waitForFunction(()=>document.getElementById('quality-status').textContent.startsWith('3 / 3'));assert.equal(await page.locator('#quality-cards .mini').count(),3);
    assert.ok(await page.locator('#world-map-records rect').count()>0);
    await page.goto(base+'?view=focus');assert.equal(await page.locator('#focus-favorites article').count(),6);
