@@ -13,14 +13,14 @@ internal sealed class WargridWindow : Form {
     private readonly WebView2 web = new() { Dock = DockStyle.Fill };
     private bool fullscreen;
     public WargridWindow() {
-        Text = "WARGRID — Cyber Edition";
-        BackColor = Color.FromArgb(5,9,13);
+        Text = "WARGRID — Hybrid Edition";
+        BackColor = Color.FromArgb(8,13,13);
         Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath);
         Controls.Add(web);
-        var bar=new FlowLayoutPanel { Dock=DockStyle.Top, Height=34, BackColor=Color.FromArgb(5,9,13), FlowDirection=FlowDirection.RightToLeft };
-        var close=new Button { Text="Exit", AutoSize=true, ForeColor=Color.White, FlatStyle=FlatStyle.Flat };
-        var toggle=new Button { Text="Fullscreen / window", AutoSize=true, ForeColor=Color.White, FlatStyle=FlatStyle.Flat };
-        var reload=new Button { Text="Reload", AutoSize=true, ForeColor=Color.White, FlatStyle=FlatStyle.Flat };
+        var bar=new FlowLayoutPanel { Dock=DockStyle.Top, Height=34, BackColor=Color.FromArgb(8,13,13), FlowDirection=FlowDirection.RightToLeft };
+        var close=new Button { Text="Exit", AutoSize=true, ForeColor=Color.FromArgb(213,230,216), BackColor=Color.FromArgb(23,35,32), FlatStyle=FlatStyle.Flat };
+        var toggle=new Button { Text="Fullscreen / window", AutoSize=true, ForeColor=Color.FromArgb(213,230,216), BackColor=Color.FromArgb(23,35,32), FlatStyle=FlatStyle.Flat };
+        var reload=new Button { Text="Reload", AutoSize=true, ForeColor=Color.FromArgb(213,230,216), BackColor=Color.FromArgb(23,35,32), FlatStyle=FlatStyle.Flat };
         close.Click+=(_,_)=>Close();
         toggle.Click+=(_,_)=>SetFullscreen(!fullscreen);
         reload.Click+=(_,_)=>web.CoreWebView2?.Reload();

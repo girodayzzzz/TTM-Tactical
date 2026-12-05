@@ -1,6 +1,6 @@
 # WARGRID / TTM Tactical
 
-Global preparedness & information workspace, V3 Cyber Edition preview.
+Global preparedness & information workspace, V5 Hybrid Edition preview.
 
 **Web app:** https://girodayzzzz.github.io/TTM-Tactical/
 
@@ -18,7 +18,7 @@ Live center: two direct NOAA weather satellite images, eight public scenic snaps
 
 External providers require internet and may be unavailable. Weather API is for preview/non-commercial use under provider terms; verify licensing before commercial publication. No automated collection of personal information or precise user location. Device data is not encrypted; do not store sensitive details. Backups are plain JSON.
 
-This is not an official warning system or certified emergency tool. No native APK or Windows installer is released. Native packaging, signing, malware scanning, external-provider checks, and real-device acceptance testing remain required before a production-native release.
+This is not an official warning system or certified emergency tool. Native preview APK and EXE downloads are available; upgrade-stable signing, malware scanning, external-provider checks and real-device acceptance testing remain required before a production-native release.
 
 ### Native clients (3.2 preview)
 
@@ -35,3 +35,7 @@ Notebook (create, edit, search and delete notes), local monthly calendar, device
 ### V4.0 Field Preparedness
 
 Ten new routed modules: emergency quick access, offline guidance/cache check/print, first-aid reminders, static coarse global relief, NOAA planetary geomagnetic observations, household equipment maintenance, civil preparedness quiz, low-power network pause, local encrypted note vault, and language settings. English/Slovenian/German navigation, key labels, and new guidance are supported; existing dynamic data/status and some older content remain English. The vault uses Web Crypto AES-GCM with a PBKDF2-SHA256-derived key (600,000 iterations), per-vault random salt, unique IV per save, and explicit lock; it is not a certified cryptographic product. Encrypted vault backup is separate from the ordinary unencrypted workspace backup. No passphrase recovery. Low-power mode is an app preference, not an OS power or safety guarantee. Civil preparedness guidance is not certified emergency advice; follow authorities. Global relief is static, world-scale educational imagery, not a navigation/surveillance map.
+
+### V5 Hybrid Edition
+
+Unified graphite, field-olive and mint interface, route-specific icons, a responsive collapsible menu, local module search, and a UTC header clock. All 30 routes are retained; existing workspace data and provider refresh behavior are unchanged. Browser layout checks cover 320, 390, 768 and 1440 pixel widths. Native preview clients display this same hosted interface with matching shell colors.
