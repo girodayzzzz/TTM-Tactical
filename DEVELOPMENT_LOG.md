@@ -18,3 +18,4 @@
 - Direct NOAA GOES-East/West 678-pixel full-disk imagery, eight official scenic weather camera views, NASA global daily imagery and USGS recent earthquakes. All sources independently probed; availability remains provider-dependent.
 - Automatic visible-page 10-minute refresh, pause/resume, manual refresh, selected-city weather, and stale status. No background tracking or automated armed-conflict monitoring.
 - Unified PWA web shell; native APK/EXE remain unpublished. ReliefWeb approved API identifier is not configured.
+- V3.1 cache fix: versioned shell/manifest asset URLs avoid stale V2 CSS or icons from browser/CDN caches. Scoped navigations use network first and fall back to the offline shell.
