@@ -49,6 +49,28 @@ jobs:
           name: WARGRID-Android
           path: native/android/build/WARGRID-Android-preview.apk
           if-no-files-found: error
+      - name: Test persistent signing with disposable fixture
+        if: github.event_name == 'pull_request'
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          TEST_DIR="$(mktemp -d)"
+          trap 'rm -rf "$TEST_DIR"' EXIT
+          export WARGRID_ANDROID_KEY_PASSWORD="$(openssl rand -hex 32)"
+          keytool -genkeypair -keystore "$TEST_DIR/key.p12" -storetype PKCS12 -storepass:env WARGRID_ANDROID_KEY_PASSWORD -alias wargrid -keyalg RSA -keysize 2048 -validity 1 -dname 'CN=Disposable CI signing test'
+          keytool -exportcert -keystore "$TEST_DIR/key.p12" -storepass:env WARGRID_ANDROID_KEY_PASSWORD -alias wargrid -file "$TEST_DIR/cert.der"
+          export WARGRID_ANDROID_CERT_SHA256="$(sha256sum "$TEST_DIR/cert.der" | cut -d ' ' -f 1)"
+          export WARGRID_ANDROID_KEYSTORE_B64="$(base64 -w0 "$TEST_DIR/key.p12")"
+          export WARGRID_ANDROID_SIGNING_REQUIRED=true
+          GITHUB_OUTPUT="$TEST_DIR/result" bash native/android/build.sh
+          GITHUB_OUTPUT="$TEST_DIR/result" GITHUB_RUN_NUMBER="$((GITHUB_RUN_NUMBER+1))" bash native/android/build.sh
+          test "$(grep -c '^mode=stable$' "$TEST_DIR/result")" -eq 2
+          if WARGRID_ANDROID_CERT_SHA256="$(printf '%064d' 0)" bash native/android/build.sh > "$TEST_DIR/invalid.log" 2>&1; then
+            echo 'Incorrect certificate was accepted'; exit 1
+          fi
+          grep -q 'Signing certificate mismatch' "$TEST_DIR/invalid.log"
+          echo 'Same certificate verified across two numbered builds; incorrect fingerprint rejected.'
   windows:
     runs-on: windows-latest
     timeout-minutes: 20
