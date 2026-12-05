@@ -17,6 +17,17 @@ internal sealed class WargridWindow : Form {
         BackColor = Color.FromArgb(5,9,13);
         Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath);
         Controls.Add(web);
+        var bar=new FlowLayoutPanel { Dock=DockStyle.Top, Height=34, BackColor=Color.FromArgb(5,9,13), FlowDirection=FlowDirection.RightToLeft };
+        var close=new Button { Text="Exit", AutoSize=true, ForeColor=Color.White, FlatStyle=FlatStyle.Flat };
+        var toggle=new Button { Text="Fullscreen / window", AutoSize=true, ForeColor=Color.White, FlatStyle=FlatStyle.Flat };
+        var reload=new Button { Text="Reload", AutoSize=true, ForeColor=Color.White, FlatStyle=FlatStyle.Flat };
+        close.Click+=(_,_)=>Close();
+        toggle.Click+=(_,_)=>SetFullscreen(!fullscreen);
+        reload.Click+=(_,_)=>web.CoreWebView2?.Reload();
+        bar.Controls.AddRange(new Control[]{close,toggle,reload});
+        Controls.Add(bar);
+        web.KeyDown+=(_,e)=>{if(e.KeyCode==Keys.F11){SetFullscreen(!fullscreen);e.Handled=true;}else if(e.KeyCode==Keys.Escape&&fullscreen){SetFullscreen(false);e.Handled=true;}};
+
         Shown += async (_,_) => await StartAsync();
         SetFullscreen(true);
     }
@@ -42,12 +53,6 @@ internal sealed class WargridWindow : Form {
                 if (!Uri.TryCreate(e.Uri,UriKind.Absolute,out var u) || !Trusted(u)) { e.Cancel=true; if(e.IsUserInitiated) External(e.Uri); }
             };
             core.NewWindowRequested += (_,e) => { e.Handled=true; if(e.IsUserInitiated) External(e.Uri); };
-            web.AcceleratorKeyPressed += (_,e) => {
-                if (e.KeyEventKind != CoreWebView2KeyEventKind.KeyDown && e.KeyEventKind != CoreWebView2KeyEventKind.SystemKeyDown) return;
-                if (e.VirtualKey == 122 || (e.VirtualKey == 27 && fullscreen)) {
-                    e.Handled=true; var toggle=e.VirtualKey==122; BeginInvoke((Action)(() => SetFullscreen(toggle ? !fullscreen : false)));
-                }
-            };
             core.Navigate(Home);
         } catch(Exception) {
             MessageBox.Show("WARGRID could not initialize. Install or repair Microsoft Edge WebView2 Runtime, then reopen WARGRID.","WARGRID",MessageBoxButtons.OK,MessageBoxIcon.Warning);
