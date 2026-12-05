@@ -6,3 +6,9 @@
 - Baseline CI PR #1 reported successful workflow; required branch protection and complete security checks not verified. No merge performed.
 - Legacy unscoped cache intentionally left untouched to avoid deleting other applications' data.
 - Browser/device tests, malware scanning, native builds and deployment remain unverified.
+
+## 2026-12-05 — V2 premium preview
+- Responsive dashboard, dated country crisis summaries and source directory, full-world NASA GIBS overview, NASA EONET natural-event list, and Open-Meteo city forecasts.
+- Expanded readiness checklist, inventory, local planning notes, validated backup import/export and confirmed reset. Explicit local-storage and provider failure states.
+- Scoped offline cache includes all local shell assets, including icon and data. No background polling or external data caching.
+- No native installers or claims of emergency certification; external calls are opt-in and fail visibly.
