@@ -27,7 +27,7 @@ for directive in ("default-src 'self'", "script-src 'self'", "object-src 'none'"
 for asset in page.assets:
     u = urlsplit(asset)
     assert not u.scheme and not u.netloc and not asset.startswith("/"), asset
-    assert Path(asset).is_file(), asset
+    assert Path(u.path).is_file(), asset
 assert "Alert coverage unavailable" in html
 assert "not an official warning system" in html
 manifest = json.loads(Path("manifest.webmanifest").read_text())
