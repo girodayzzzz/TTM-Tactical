@@ -7,7 +7,9 @@ JAR="$SDK/platforms/android-35/android.jar"
 OUT="$PWD/build"
 mkdir -p "$OUT/classes" "$OUT/dex" "$OUT/res"
 "$BT/aapt2" compile --dir res -o "$OUT/res/resources.zip"
-"$BT/aapt2" link -I "$JAR" --manifest AndroidManifest.xml -o "$OUT/unsigned.apk" "$OUT/res/resources.zip"
+BUILD_NUMBER="${GITHUB_RUN_NUMBER:-0}"
+[[ "$BUILD_NUMBER" =~ ^[0-9]+$ ]] || exit 1
+"$BT/aapt2" link --version-code "$((100000+BUILD_NUMBER))" --version-name "1.0.$BUILD_NUMBER" -I "$JAR" --manifest AndroidManifest.xml -o "$OUT/unsigned.apk" "$OUT/res/resources.zip"
 javac --release 8 -classpath "$JAR" -d "$OUT/classes" $(find src -name '*.java')
 "$BT/d8" --min-api 26 --lib "$JAR" --output "$OUT/dex" $(find "$OUT/classes" -name '*.class')
 (cd "$OUT/dex" && zip -q "$OUT/unsigned.apk" classes.dex)

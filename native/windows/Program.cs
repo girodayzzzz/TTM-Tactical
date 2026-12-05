@@ -44,6 +44,8 @@ internal sealed class WargridWindow : Form {
             var env = await CoreWebView2Environment.CreateAsync(null,folder);
             await web.EnsureCoreWebView2Async(env);
             var core=web.CoreWebView2;
+            var version=typeof(Program).Assembly.GetName().Version;
+            core.Settings.UserAgent += " WARGRIDNative/Windows/"+version?.ToString(3);
             core.Settings.AreDevToolsEnabled=false;
             core.Settings.AreDefaultContextMenusEnabled=false;
             core.Settings.IsStatusBarEnabled=false;

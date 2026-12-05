@@ -34,6 +34,7 @@ public final class MainActivity extends Activity {
         web.setBackgroundColor(0xff05090d);
         WebSettings settings = web.getSettings();
         settings.setJavaScriptEnabled(true);
+        try { String v=getPackageManager().getPackageInfo(getPackageName(),0).versionName; settings.setUserAgentString(settings.getUserAgentString()+" WARGRIDNative/Android/"+v); } catch(Exception ignored) {}
         settings.setDomStorageEnabled(true);
         settings.setAllowFileAccess(false);
         settings.setAllowContentAccess(false);
