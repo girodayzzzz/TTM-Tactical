@@ -1,5 +1,5 @@
 'use strict';
-const SCOPE=self.registration.scope,PREFIX=`wargrid:${SCOPE}:`,CACHE=`${PREFIX}v10`,VERSION='4.0';
+const SCOPE=self.registration.scope,PREFIX=`wargrid:${SCOPE}:`,CACHE=`${PREFIX}v11`,VERSION='4.0.1';
 const SHELL=new URL('./index.html',SCOPE).href;
 const ASSETS=['./','./index.html',...['style.css','routes.js','app.js','personal-core.js','personal.js','release-core.js','release.js','field-core.js','field-data.js','field.js','vault-core.js','language.js','data.js','core.js','live-core.js','live.js','manifest.webmanifest','icon.svg','icon-192.png','icon-512.png'].map(p=>p+'?v='+VERSION)].map(path=>new URL(path,SCOPE).href);
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS.map(url=>new Request(url,{cache:'reload'})))).then(()=>self.skipWaiting())));

@@ -8,11 +8,14 @@ class Page(HTMLParser):
         super().__init__()
         self.csp = ""
         self.assets = []
+        self.links = []
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
         assert not any(k.startswith("on") for k in a), "Inline event handler"
         if tag == "meta" and a.get("http-equiv", "").lower() == "content-security-policy":
             self.csp = a.get("content", "")
+        if tag == "a" and a.get("href"):
+            self.links.append(a["href"])
         if tag == "script":
             assert a.get("src"), "Inline script"
             self.assets.append(a["src"])
@@ -28,6 +31,12 @@ for asset in page.assets:
     u = urlsplit(asset)
     assert not u.scheme and not u.netloc and not asset.startswith("/"), asset
     assert Path(u.path).is_file(), asset
+for href in page.links:
+    u = urlsplit(href)
+    if u.hostname == "github.com":
+        assert u.path.startswith("/girodayzzzz/TTM-Tactical/releases/download/"), href
+assert "Source code</a>" not in html
+assert "release-page" not in html
 assert "Alert coverage unavailable" in html
 assert "not an official warning system" in html
 manifest = json.loads(Path("manifest.webmanifest").read_text())
