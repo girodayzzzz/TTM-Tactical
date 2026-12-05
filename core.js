@@ -1,13 +1,15 @@
 'use strict';
 (function(root){
 const MAX_ITEMS=100; const isoDay=/^\d{4}-\d{2}-\d{2}$/;
-function empty(){return {version:2,checks:{},supplies:[],notes:'',journal:[],events:[],timezone:''};}
+function empty(){return {version:2,checks:{},supplies:[],notes:'',journal:[],events:[],timezone:'',equipment:[]};}
 function validate(input,keys){if(!input||input.version!==2||!input.checks||typeof input.checks!=='object'||Array.isArray(input.checks)||!Array.isArray(input.supplies)||input.supplies.length>MAX_ITEMS||typeof input.notes!=='string'||input.notes.length>4000)throw Error('Invalid workspace backup');const out=empty();for(const key of keys) if(Object.hasOwn(input.checks,key)){if(typeof input.checks[key]!=='boolean')throw Error('Invalid checklist');out.checks[key]=input.checks[key];}for(const item of input.supplies){if(!item||typeof item.name!=='string'||!item.name.trim()||item.name.length>80||!Number.isInteger(item.quantity)||item.quantity<1||item.quantity>9999)throw Error('Invalid supply item');out.supplies.push({name:item.name.trim(),quantity:item.quantity});}out.notes=input.notes;
 const journal=input.journal??[],events=input.events??[];
 if(!Array.isArray(journal)||journal.length>60||!Array.isArray(events)||events.length>120)throw Error('Invalid personal tools');
 const ids=new Set();for(const n of journal){if(!n||!validId(n.id)||ids.has(n.id)||!validText(n.title,100)||!validText(n.body,2000)||!Number.isFinite(n.updated)||n.updated<0||n.updated>8640000000000000)throw Error('Invalid journal entry');ids.add(n.id);out.journal.push({id:n.id,title:n.title,body:n.body,updated:n.updated});}
 ids.clear();for(const e of events){if(!e||!validId(e.id)||ids.has(e.id)||!validText(e.title,100)||!validDay(e.date)||typeof e.time!=='string'||(e.time!==''&&!/^([01]\d|2[0-3]):[0-5]\d$/.test(e.time))||typeof e.details!=='string'||e.details.length>300)throw Error('Invalid calendar entry');ids.add(e.id);out.events.push({id:e.id,title:e.title,date:e.date,time:e.time,details:e.details});}
 if(input.timezone!==undefined){if(typeof input.timezone!=='string'||input.timezone.length>100||(input.timezone&&!validZone(input.timezone)))throw Error('Invalid time zone');out.timezone=input.timezone;}
+const equipment=input.equipment??[];if(!Array.isArray(equipment)||equipment.length>80)throw Error('Invalid equipment');
+ids.clear();for(const e of equipment){if(!e||!validId(e.id)||ids.has(e.id)||!validText(e.name,80)||!['water','power','medical','clothing','documents','other'].includes(e.category)||!Number.isInteger(e.quantity)||e.quantity<1||e.quantity>999||!['ready','check','replace'].includes(e.condition)||typeof e.due!=='string'||(e.due&&!validDay(e.due)))throw Error('Invalid equipment item');ids.add(e.id);out.equipment.push({id:e.id,name:e.name,category:e.category,quantity:e.quantity,condition:e.condition,due:e.due});}
 return out;}
 function validId(v){return typeof v==='string'&&/^[a-zA-Z0-9_-]{1,80}$/.test(v);}
 function validText(v,max){return typeof v==='string'&&!!v.trim()&&v.length<=max;}
