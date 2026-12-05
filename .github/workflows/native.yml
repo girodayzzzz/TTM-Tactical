@@ -17,7 +17,24 @@ jobs:
         with:
           persist-credentials: false
       - name: Prepare SDK
-        run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
+        run: |
+          SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-$RUNNER_TEMP/android-sdk}}"
+          if ! command -v sdkmanager >/dev/null; then
+            mkdir -p "$SDK/cmdline-tools"
+            curl -fsSL --retry 3 https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip -o "$RUNNER_TEMP/android-tools.zip"
+            echo "2d2d50857e4eb553af5a6dc3ad507a17adf43d115264b1afc116f95c92e5e258  $RUNNER_TEMP/android-tools.zip" | sha256sum -c -
+            unzip -q "$RUNNER_TEMP/android-tools.zip" -d "$SDK/cmdline-tools"
+            mv "$SDK/cmdline-tools/cmdline-tools" "$SDK/cmdline-tools/latest"
+            export PATH="$SDK/cmdline-tools/latest/bin:$PATH"
+          fi
+          export ANDROID_HOME="$SDK" ANDROID_SDK_ROOT="$SDK"
+          echo "ANDROID_HOME=$SDK" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$SDK" >> "$GITHUB_ENV"
+          set +o pipefail
+          yes | sdkmanager --sdk_root="$SDK" --licenses >/dev/null
+          set -o pipefail
+          sdkmanager --sdk_root="$SDK" 'platforms;android-35' 'build-tools;35.0.0'
+
       - name: Build and verify signed preview APK
         run: bash native/android/build.sh
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
