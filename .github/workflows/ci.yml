@@ -17,6 +17,9 @@ jobs:
         run: |
           node --check app.js
           node --check sw.js
+          node --check core.js
+          node --check data.js
+          node --test tests/core.test.cjs
           python3 -m json.tool manifest.webmanifest > /dev/null
       - name: Verify static safety baseline
         run: python3 tests/static_check.py
