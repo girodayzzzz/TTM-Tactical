@@ -9,9 +9,15 @@ class Page(HTMLParser):
         self.csp = ""
         self.assets = []
         self.links = []
+        self.ids = []
+        self.pages = []
+        self.routes = []
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
         assert not any(k.startswith("on") for k in a), "Inline event handler"
+        if "id" in a: self.ids.append(a["id"])
+        if "data-page" in a: self.pages.append(a["data-page"])
+        if "data-route" in a: self.routes.append(a["data-route"])
         if tag == "meta" and a.get("http-equiv", "").lower() == "content-security-policy":
             self.csp = a.get("content", "")
         if tag == "a" and a.get("href"):
@@ -31,6 +37,10 @@ for asset in page.assets:
     u = urlsplit(asset)
     assert not u.scheme and not u.netloc and not asset.startswith("/"), asset
     assert Path(u.path).is_file(), asset
+assert len(page.ids) == len(set(page.ids)), "Duplicate IDs"
+assert len(page.pages) == 30 and set(page.pages) == set(page.routes), "Module route mismatch"
+assert "ui.js?v=5.0" in page.assets
+assert "ui.js" in Path("sw.js").read_text() and "ui.js" in Path("field.js").read_text()
 for href in page.links:
     u = urlsplit(href)
     if u.hostname == "github.com":

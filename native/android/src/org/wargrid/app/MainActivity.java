@@ -31,7 +31,7 @@ public final class MainActivity extends Activity {
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
         web = new WebView(this);
-        web.setBackgroundColor(0xff05090d);
+        web.setBackgroundColor(0xff080d0d);
         WebSettings settings = web.getSettings();
         settings.setJavaScriptEnabled(true);
         try { String v=getPackageManager().getPackageInfo(getPackageName(),0).versionName; settings.setUserAgentString(settings.getUserAgentString()+" WARGRIDNative/Android/"+v); } catch(Exception ignored) {}

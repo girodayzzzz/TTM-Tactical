@@ -31,7 +31,26 @@ jobs:
           node --check vault-core.js
           node --check field.js
           node --check language.js
+          node --check ui.js
           node --test tests/*.test.cjs
           python3 -m json.tool manifest.webmanifest > /dev/null
       - name: Verify static safety baseline
         run: python3 tests/static_check.py
+  browser-ui:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install browser test tools (not shipped)
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts playwright@1.51.1
+          npx playwright install --with-deps chromium
+      - name: Check all modules at desktop and mobile widths
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/wargrid-http.log 2>&1 &
+          SERVER=$!
+          trap 'kill "$SERVER" 2>/dev/null || true' EXIT
+          for attempt in {1..20}; do curl -sSf http://127.0.0.1:8765/ >/dev/null && break; sleep 1; done
+          node tests/browser-ui.cjs
