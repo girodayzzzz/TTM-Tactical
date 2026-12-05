@@ -1,6 +1,6 @@
 # WARGRID / TTM Tactical
 
-Global preparedness & information workspace, V6.2 Focus Edition preview.
+Global preparedness & information workspace, V6.3 Focus Edition preview.
 
 **Web app:** https://girodayzzzz.github.io/TTM-Tactical/
 
@@ -51,3 +51,7 @@ A local, original civil preparedness board with fixed household task templates, 
 ### V6.2 data quality, map filters and native update center
 
 Rule-based public natural-source audit shows input, accepted, excluded, repeated IDs and 48-hour eligibility, without storing raw records or providing truth/accuracy scores. World map retains 15-degree aggregation, with natural-hazard category, source/time filters, grid and count toggles, and provider record category counts. Native clients get a platform-matched update download link and installed build information. Updates require user initiation and system installation; preview signing restrictions remain.
+
+### V6.3 native signing readiness
+
+Optional persistent Android APK signing with certificate fingerprint checking and Microsoft Artifact Signing support for Windows. Activation requires owner-managed credentials; until then the builds remain previews. See native/README.md.

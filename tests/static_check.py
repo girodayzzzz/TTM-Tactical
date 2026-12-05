@@ -39,7 +39,7 @@ for asset in page.assets:
     assert Path(u.path).is_file(), asset
 assert len(page.ids) == len(set(page.ids)), "Duplicate IDs"
 assert len(page.pages) == 36 and set(page.pages) == set(page.routes), "Module route mismatch"
-assert "ui.js?v=6.2" in page.assets
+assert "ui.js?v=6.3" in page.assets
 for name in ("ui.js", "focus.js", "focus-core.js", "desk.js", "world-land.svg"):
     assert name in Path("sw.js").read_text() and name in Path("field.js").read_text()
 assert Path("world-land.svg").is_file()
