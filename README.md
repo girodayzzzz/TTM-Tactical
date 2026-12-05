@@ -27,3 +27,7 @@ See [native client documentation](native/README.md) and [official releases](http
 ### Dedicated workspace screens (3.3)
 
 Each module has its own shareable `?view=...` URL with browser history and mobile navigation. All screens share the same data refresh session and local workspace, so switching between them does not reload feeds or reset selections.
+
+### Personal tools (3.4)
+
+Notebook (create, edit, search and delete notes), local monthly calendar, device/world clock with manual IANA time zone and UTC comparison, and public internet radio. Journal/calendar/timezone are included in backwards-compatible workspace backups; they are not encrypted and must not contain confidential information. Audio streams use broadcaster-published HTTPS URLs; other broadcasters open their official sites. Radio is not an RF receiver. Scenic weather cameras can be searched by source/location, and official road information sites are linked for civil travel awareness. All modules run in the same web, Android and Windows workspace; internet radio and live environmental feeds require connectivity.

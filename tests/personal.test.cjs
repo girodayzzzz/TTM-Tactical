@@ -1,0 +1,3 @@
+const test=require('node:test'),assert=require('node:assert/strict'),P=require('../personal-core.js');
+test('calendar starts on Monday and handles leap years',()=>{const days=P.monthDays(2028,2);assert.equal(days[0],null);assert.equal(days[1],'2028-02-01');assert.equal(days.at(-1),'2028-02-29');assert.equal(P.monthDays(2026,2).at(-1),'2026-02-28');assert.throws(()=>P.monthDays(2026,13));});
+test('world clock handles time zone and daylight savings',()=>{const d=new Date('2026-07-01T23:30:00Z');assert.equal(P.dateInZone(d,'Europe/Ljubljana'),'2026-07-02');assert.equal(P.clockParts(d,'Europe/Ljubljana').time,'01:30:00');assert.equal(P.clockParts(new Date('2026-12-01T23:30:00Z'),'Europe/Ljubljana').time,'00:30:00');});

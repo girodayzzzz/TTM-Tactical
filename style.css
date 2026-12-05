@@ -13,3 +13,12 @@
 .module-tile{display:grid;gap:8px;background:linear-gradient(135deg,#0a1c23,#0a1118);border:1px solid #29484c;border-radius:10px;padding:16px;text-decoration:none;color:var(--muted)}
 .module-tile strong{font-size:19px;color:var(--text)}.module-tile span:last-child{font-size:12px;color:var(--accent)}.module-tile:hover{border-color:var(--accent);background:#113035}
 @media(max-width:850px){nav{display:block;padding:12px 14px;white-space:normal}.nav-desktop{display:none}.mobile-nav{display:block}.mobile-nav select{margin-top:5px}.route-context a{margin-left:0}.sync-bar{align-items:flex-start}.sync-bar .actions{width:100%}.sync-bar .actions button{flex:1}}
+
+/* Personal tools */
+.note-body{white-space:pre-wrap;overflow-wrap:anywhere}.calendar-nav{justify-content:flex-start}.calendar-nav strong{min-width:140px;text-align:center}
+.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin:14px 0 22px}
+.calendar-weekday{font-size:12px;color:var(--muted);font-weight:700;text-align:center}.calendar-empty{min-height:42px}
+.calendar-day{position:relative;min-width:0;min-height:48px;padding:5px;flex-direction:column;gap:0;font-variant-numeric:tabular-nums}.calendar-day.today{border-color:var(--accent)}.calendar-day[aria-pressed=true]{background:#17463e;color:#a2ffe0;border-color:var(--accent)}.event-count{display:block;color:var(--accent);font-size:10px;line-height:1}
+.clock-display{display:grid;gap:8px;text-align:center;padding:24px 12px;margin:16px 0;border:1px solid #285b60;border-radius:12px;background:#051116}.clock-display strong{font:800 clamp(32px,9vw,88px)/1.1 ui-monospace,monospace;letter-spacing:-.04em;color:var(--accent);font-variant-numeric:tabular-nums}.clock-display span{overflow-wrap:anywhere}.clock-display span:last-child{color:var(--muted)}#clock-cards strong{display:block;color:var(--accent);font-size:24px;font-family:ui-monospace,monospace}
+.radio-player{padding:16px;margin:12px 0;background:#08191e;border:1px solid #2a5056;border-radius:10px}.radio-player audio{width:100%;max-width:460px;margin:6px 0}#journal-form label,#event-form label{margin-bottom:10px}
+@media(max-width:380px){.calendar-grid{gap:3px}.calendar-day{font-size:13px;min-height:42px}.calendar-nav strong{min-width:105px}.calendar-nav button{padding:6px 9px}}

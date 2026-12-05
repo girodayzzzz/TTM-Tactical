@@ -2,9 +2,9 @@
 (function(root){
 const pages=Object.freeze({
   home:'Overview',live:'Live center',satellites:'Weather satellites',earth:'Earth imagery',
-  cameras:'Weather cameras',earthquakes:'Earthquakes',disasters:'Natural hazards',weather:'Worldwide weather',
+  cameras:'Weather cameras',earthquakes:'Earthquakes',travel:'Road conditions',disasters:'Natural hazards',weather:'Worldwide weather',
   conflicts:'World briefing',emergency:'Emergency directory',checklist:'Readiness',supplies:'Supplies',
-  plan:'Preparedness plan',privacy:'Privacy & backup',downloads:'Install & downloads'
+  plan:'Preparedness plan',notebook:'Notebook',calendar:'Calendar',clock:'World clock',radio:'Public radio',privacy:'Privacy & backup',downloads:'Install & downloads'
 });
 function routeFor(address){const u=new URL(address,'https://wargrid.invalid/');let key=u.searchParams.get('view')||u.hash.slice(1)||'home';if(key==='emergency-heading')key='emergency';return Object.hasOwn(pages,key)?key:'home';}
 if(typeof module!=='undefined'&&module.exports){module.exports={pages,routeFor};return;}
@@ -15,7 +15,7 @@ function show(key,focus=false){
   for(const link of document.querySelectorAll('#workspace-nav [data-route]')){
     if(link.dataset.route===key)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');
   }
-  select.value=key;$('current-page').textContent=pages[key];document.title=pages[key]+' | WARGRID';
+  select.value=key;$('current-page').textContent=pages[key];document.title=pages[key]+' | WARGRID';root.dispatchEvent(new CustomEvent('wargrid-route-change',{detail:key}));
   if(focus){window.scrollTo({top:0,behavior:'instant'});const heading=sections.find(p=>p.dataset.page===key)?.querySelector('h1,h2');if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true});}}
 }
 function navigate(key){if(!Object.hasOwn(pages,key))return;if(routeFor(location.href)!==key){const url=new URL(location.href);url.search='';url.searchParams.set('view',key);url.hash='';history.pushState({},'',url);}show(key,true);}
