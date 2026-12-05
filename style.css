@@ -236,3 +236,19 @@ footer{border-top:1px solid var(--line);padding-top:17px;margin-top:28px;color:v
 @media(min-width:1051px){.compact-ui nav a{min-height:34px;padding-top:6px;padding-bottom:6px}.compact-ui main{padding:15px 20px}.compact-ui .module-tile{min-height:96px;padding-top:10px;padding-bottom:10px}.compact-ui section{padding:18px}.compact-ui .cards,.compact-ui .module-grid{gap:8px}.compact-ui .mini,.compact-ui .metric{padding:11px}.compact-ui .hero{min-height:230px;padding:22px}.compact-ui .hero-art{max-height:200px}}
 @media(max-width:650px){.focus-status{grid-template-columns:repeat(2,minmax(0,1fr))}.focus-status .mini{padding:11px}.focus-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr))}.focus-shortcuts .mini{padding:8px}.focus-shortcuts .button{overflow-wrap:anywhere;font-size:12px;padding:8px 6px}}
 @media print{.world-map,.focus-status,.focus-shortcuts,.offline-tools{break-inside:avoid}.night-ui body,.night-ui section,.night-ui .mini{background:white!important;color:black!important}}
+
+/* V6.1 Readiness desk — household coordination and source availability. */
+.desk-overview{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0 24px}
+.desk-overview .mini{display:grid;gap:6px;min-width:0;border-top:2px solid #6d8967}
+.desk-overview strong{font:800 clamp(18px,3vw,28px)/1.2 var(--mono);color:var(--accent);overflow-wrap:anywhere}
+.desk-board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0 26px}
+.desk-column{min-width:0;background:var(--surface-deep);border:1px solid var(--border);border-top:3px solid var(--field);border-radius:5px;padding:12px}
+.desk-column:nth-child(2){border-top-color:var(--amber)}
+.desk-column:nth-child(3){border-top-color:var(--accent)}
+.desk-column .mini{display:grid;gap:8px;margin:10px 0;padding:11px;background:var(--panel)}
+.desk-column .mini h3{font-size:15px;margin:0}
+.desk-column .mini button{font-size:12px;min-height:40px}
+.desk-history{display:grid;gap:7px;margin:14px 0 24px}
+.desk-history-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;border:1px solid var(--border);padding:10px;border-radius:4px;background:var(--surface-deep)}
+.desk-history-row strong{font:600 12px/1.4 var(--mono);margin-right:auto}
+@media(max-width:850px){.desk-board{grid-template-columns:1fr}.desk-overview{grid-template-columns:repeat(2,minmax(0,1fr))}}

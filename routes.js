@@ -1,7 +1,7 @@
 'use strict';
 (function(root){
 const pages=Object.freeze({
-  home:'Overview',focus:'Focus console','world-events':'World events','field-log':'Field log',diagnostics:'System diagnostics', 'emergency-mode':'Emergency mode', offline:'Offline center',medical:'First aid',terrain:'Global relief',space:'Space weather',equipment:'Equipment manager',training:'Training academy',power:'Low power mode',vault:'Secure vault',language:'Language settings',live:'Live center',satellites:'Weather satellites',earth:'Earth imagery',
+  home:'Overview','readiness-desk':'Readiness desk',focus:'Focus console','world-events':'World events','field-log':'Field log',diagnostics:'System diagnostics', 'emergency-mode':'Emergency mode', offline:'Offline center',medical:'First aid',terrain:'Global relief',space:'Space weather',equipment:'Equipment manager',training:'Training academy',power:'Low power mode',vault:'Secure vault',language:'Language settings',live:'Live center',satellites:'Weather satellites',earth:'Earth imagery',
   cameras:'Weather cameras',earthquakes:'Earthquakes',travel:'Road conditions',disasters:'Natural hazards',weather:'Worldwide weather',
   conflicts:'World briefing',emergency:'Emergency directory',checklist:'Readiness',supplies:'Supplies',
   plan:'Preparedness plan',notebook:'Notebook',calendar:'Calendar',clock:'World clock',radio:'Public radio',privacy:'Privacy & backup',downloads:'Install & downloads'

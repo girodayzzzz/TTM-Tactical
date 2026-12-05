@@ -1,6 +1,6 @@
 # WARGRID / TTM Tactical
 
-Global preparedness & information workspace, V6 Focus Edition preview.
+Global preparedness & information workspace, V6.1 Focus Edition preview.
 
 **Web app:** https://girodayzzzz.github.io/TTM-Tactical/
 
@@ -43,3 +43,7 @@ Unified graphite, field-olive and mint interface, route-specific icons, a respon
 ### V6 Focus Edition
 
 Four additional workspaces: Focus Console (local favorites and amber/compact preferences), world environmental events (USGS M4.5+, NASA EONET and GDACS, 24/48-hour windows, 15-degree count cells; source records may duplicate), timestamped household field log (workspace backup), and local diagnostics. All new modules share the existing refresh cycle; no background operation. Coarse natural hazard records may be cached temporarily on-device; exact locations and provider titles are not retained. Country humanitarian context is separately dated, not a live incident feed. Land outline: Natural Earth public-domain 1:110m.
+
+### V6.1 Readiness desk
+
+A local, original civil preparedness board with fixed household task templates, optional review dates and three status columns. Task state is included in normal workspace backups without breaking older backups. A separate on-device history stores only aggregate public-source availability counts after refresh cycles (maximum 60 snapshots within seven days), with manual capture and clear. No external integration, sensor ingestion, asset control, private network data or telemetry.

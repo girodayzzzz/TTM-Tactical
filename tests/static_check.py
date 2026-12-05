@@ -38,9 +38,9 @@ for asset in page.assets:
     assert not u.scheme and not u.netloc and not asset.startswith("/"), asset
     assert Path(u.path).is_file(), asset
 assert len(page.ids) == len(set(page.ids)), "Duplicate IDs"
-assert len(page.pages) == 34 and set(page.pages) == set(page.routes), "Module route mismatch"
-assert "ui.js?v=6.0" in page.assets
-for name in ("ui.js", "focus.js", "focus-core.js", "world-land.svg"):
+assert len(page.pages) == 35 and set(page.pages) == set(page.routes), "Module route mismatch"
+assert "ui.js?v=6.1" in page.assets
+for name in ("ui.js", "focus.js", "focus-core.js", "desk.js", "world-land.svg"):
     assert name in Path("sw.js").read_text() and name in Path("field.js").read_text()
 assert Path("world-land.svg").is_file()
 for href in page.links:
