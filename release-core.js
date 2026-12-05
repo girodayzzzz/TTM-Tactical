@@ -7,5 +7,6 @@ for(const [key,name] of Object.entries(names)){const expected=repo+'/download/'+
 return{build,tag,...urls};}
 function latest(releases){if(!Array.isArray(releases))throw Error('Invalid release response');return releases.map(parseRelease).filter(Boolean).sort((a,b)=>b.build-a.build)[0]||null;}
 function installed(ua){const m=String(ua).match(/WARGRIDNative\/(Android|Windows)\/1\.0\.(\d{1,9})(?:\s|$)/);return m?{platform:m[1],build:Number(m[2])}:null;}
-const api={buildOf,parseRelease,latest,installed};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.WARGRID_RELEASE=api;
+function updateFor(current,release){if(!current||!release||!['Android','Windows'].includes(current.platform)||!Number.isInteger(current.build)||!Number.isInteger(release.build)||release.build<=current.build)return null;const key=current.platform==='Android'?'apk':'exe',expected=repo+'/download/native-build-'+release.build+'/'+names[key];if(release[key]!==expected)return null;return {platform:current.platform,build:release.build,url:expected,size:release[key+'Size']};}
+const api={updateFor,buildOf,parseRelease,latest,installed};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.WARGRID_RELEASE=api;
 })(globalThis);

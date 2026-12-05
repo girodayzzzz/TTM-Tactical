@@ -1,6 +1,6 @@
 # WARGRID / TTM Tactical
 
-Global preparedness & information workspace, V6.1 Focus Edition preview.
+Global preparedness & information workspace, V6.2 Focus Edition preview.
 
 **Web app:** https://girodayzzzz.github.io/TTM-Tactical/
 
@@ -47,3 +47,7 @@ Four additional workspaces: Focus Console (local favorites and amber/compact pre
 ### V6.1 Readiness desk
 
 A local, original civil preparedness board with fixed household task templates, optional review dates and three status columns. Task state is included in normal workspace backups without breaking older backups. A separate on-device history stores only aggregate public-source availability counts after refresh cycles (maximum 60 snapshots within seven days), with manual capture and clear. No external integration, sensor ingestion, asset control, private network data or telemetry.
+
+### V6.2 data quality, map filters and native update center
+
+Rule-based public natural-source audit shows input, accepted, excluded, repeated IDs and 48-hour eligibility, without storing raw records or providing truth/accuracy scores. World map retains 15-degree aggregation, with natural-hazard category, source/time filters, grid and count toggles, and provider record category counts. Native clients get a platform-matched update download link and installed build information. Updates require user initiation and system installation; preview signing restrictions remain.

@@ -16,3 +16,9 @@ test('cached rows expire and reject invalid grid or source; latest IDs deduplica
 });
 test('favorites only contain allowlisted routes, unique and bounded',()=>{assert.deepEqual(F.favoriteList(['weather','weather','constructor','radio'],['weather','radio']),['weather','radio']);assert.equal(F.favoriteList(Array.from({length:12},(_,i)=>String(i)),Array.from({length:12},(_,i)=>String(i))).length,8);});
 test('timestamped local log survives workspace migration and validation',()=>{const entry={id:'n1',category:'maintenance',note:'Check power bank',stamp:now};assert.deepEqual(C.validate({...C.empty(),fieldLog:[entry]},[]).fieldLog,[entry]);assert.throws(()=>C.validate({...C.empty(),fieldLog:[{...entry,note:'a'.repeat(501)}]},[]));assert.throws(()=>C.validate({...C.empty(),fieldLog:[entry,entry]},[]));});
+test('quality audit separates excluded, duplicate and outside-window records',()=>{
+ const raw={features:[feature('a','earthquake',1),feature('a','earthquake',2),feature('b','earthquake',60),feature('c','explosion',1)]};
+ const q=F.auditSource('USGS',raw,now);assert.deepEqual(q.stats,{input:4,accepted:3,excluded:1,duplicates:1,window48:1,outside48:1});assert.equal(q.rows.length,1);assert.equal(q.rows[0].id,'a');assert.throws(()=>F.auditSource('other',raw,now));
+ assert.deepEqual(F.categoryCounts(q.rows),[['Earthquake',1]]);
+ assert.equal(F.filterRecords(q.rows,24,'all','Flood',now).length,0);assert.throws(()=>F.filterRecords(q.rows,24,'all','unsupported',now));
+});
