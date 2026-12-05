@@ -1,6 +1,6 @@
 # WARGRID / TTM Tactical
 
-Global preparedness & information workspace, V2 premium preview.
+Global preparedness & information workspace, V3 Cyber Edition preview.
 
 **Web app:** https://girodayzzzz.github.io/TTM-Tactical/
 
@@ -12,7 +12,9 @@ Global preparedness & information workspace, V2 premium preview.
 
 ## Development
 
-No build dependencies. Run `python3 -m http.server 8000` and open `http://localhost:8000/`. Run `node --test tests/core.test.cjs` and `python3 tests/static_check.py`. The service worker requires HTTPS or localhost. After an update, close all app tabs then reopen to activate the new offline cache.
+No build dependencies. Run `python3 -m http.server 8000` and open `http://localhost:8000/`. Run `node --test tests/*.test.cjs` and `python3 tests/static_check.py`. The service worker requires HTTPS or localhost. The service worker updates the shared web app shell; reload or close and reopen installed app windows to see new versions.
+
+Live center: two direct NOAA weather satellite images, eight public scenic snapshots (ARSO and NPS), NASA daily global imagery, EONET natural events, USGS M4.5+ earthquakes, and selected city weather. Refresh every ten minutes while visible/online; pause manually. Fetch failure and stale provider timestamps are displayed, not treated as current data. Local briefs remain dated until independently reviewed; ReliefWeb reports require approved API appname.
 
 External providers require internet and may be unavailable. Weather API is for preview/non-commercial use under provider terms; verify licensing before commercial publication. No automated collection of personal information or precise user location. Device data is not encrypted; do not store sensitive details. Backups are plain JSON.
 

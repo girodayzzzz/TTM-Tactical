@@ -12,3 +12,9 @@
 - Expanded readiness checklist, inventory, local planning notes, validated backup import/export and confirmed reset. Explicit local-storage and provider failure states.
 - Scoped offline cache includes all local shell assets, including icon and data. No background polling or external data caching.
 - No native installers or claims of emergency certification; external calls are opt-in and fail visibly.
+
+## 2026-12-05 — V3 Cyber Edition
+- New shield/globe identity with SVG and installable PNG icons. Responsive black/cyan workspace and source monitor.
+- Direct NOAA GOES-East/West 678-pixel full-disk imagery, eight official scenic weather camera views, NASA global daily imagery and USGS recent earthquakes. All sources independently probed; availability remains provider-dependent.
+- Automatic visible-page 10-minute refresh, pause/resume, manual refresh, selected-city weather, and stale status. No background tracking or automated armed-conflict monitoring.
+- Unified PWA web shell; native APK/EXE remain unpublished. ReliefWeb approved API identifier is not configured.
