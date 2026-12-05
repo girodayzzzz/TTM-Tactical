@@ -252,3 +252,16 @@ footer{border-top:1px solid var(--line);padding-top:17px;margin-top:28px;color:v
 .desk-history-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;border:1px solid var(--border);padding:10px;border-radius:4px;background:var(--surface-deep)}
 .desk-history-row strong{font:600 12px/1.4 var(--mono);margin-right:auto}
 @media(max-width:850px){.desk-board{grid-template-columns:1fr}.desk-overview{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* V6.2: transparent natural-source validation and original map layer controls. */
+.quality-map-controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+.quality-map-controls label{display:flex;align-items:center;gap:6px;min-height:40px}
+.map-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:8px;margin:12px 0}
+.map-summary .mini{display:grid;gap:5px;min-width:0;padding:12px}
+.map-summary progress{height:9px}
+#quality-cards .mini{display:grid;gap:6px}
+#quality-cards .mini p{margin:2px 0}
+#quality-cards .mini strong{color:var(--accent);font-size:16px}
+.native-check-shortcut{min-height:40px;font-size:12px;padding:7px 10px}
+#native-installed-card{margin:12px 0}
+@media(min-width:1051px) and (max-width:1250px){header:has(.native-check-shortcut:not([hidden])) .header-right>span.pill:last-child{display:none}}
