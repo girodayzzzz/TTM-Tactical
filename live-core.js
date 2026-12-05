@@ -17,6 +17,8 @@ function earthquakes(payload){
   return payload.features.flatMap(f=>{const p=f?.properties;if(!p||!Number.isFinite(p.mag)||p.mag<4.5||!Number.isFinite(p.time)||typeof p.place!=='string'||!Number.isFinite(new Date(p.time).getTime()))return [];
   return [{magnitude:p.mag,place:p.place.slice(0,160),time:new Date(p.time).toISOString(),depth:Number.isFinite(f.geometry?.coordinates?.[2])?f.geometry.coordinates[2]:null}];}).sort((a,b)=>b.time.localeCompare(a.time)).slice(0,30);
 }
-function cameraURL(url,stamp){const u=new URL(url);if(u.protocol!=='https:'||!['meteo.arso.gov.si','www.nps.gov'].includes(u.hostname)||!u.pathname.endsWith('.jpg')||u.username||u.password)throw Error('Invalid camera source');u.searchParams.set('wargrid',String(Math.floor(stamp/600000)));return u.href;}
-const api={satelliteImage,earthquakes,cameraURL};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.WARGRID_LIVE_CORE=api;
+const REFRESH_MS=600000;
+function refreshBucket(stamp){return Math.floor(stamp/REFRESH_MS);}
+function cameraURL(url,stamp){const u=new URL(url);if(u.protocol!=='https:'||!['meteo.arso.gov.si','www.nps.gov'].includes(u.hostname)||!u.pathname.endsWith('.jpg')||u.username||u.password)throw Error('Invalid camera source');u.searchParams.set('wargrid',String(refreshBucket(stamp)));return u.href;}
+const api={satelliteImage,earthquakes,cameraURL,refreshBucket,REFRESH_MS};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.WARGRID_LIVE_CORE=api;
 })(globalThis);

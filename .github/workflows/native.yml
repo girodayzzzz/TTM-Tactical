@@ -1,0 +1,70 @@
+name: WARGRID native previews
+on:
+  pull_request:
+    paths: ['native/**', '.github/workflows/native.yml']
+  push:
+    branches: [main]
+    paths: ['native/**', '.github/workflows/native.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Prepare SDK
+        run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
+      - name: Build and verify signed preview APK
+        run: bash native/android/build.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: WARGRID-Android
+          path: native/android/build/WARGRID-Android-preview.apk
+          if-no-files-found: error
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Build single-file Windows x64 executable
+        run: dotnet publish native/windows/WARGRID.csproj -c Release -r win-x64 --self-contained true -o native/windows/publish
+      - name: Check EXE and name release asset
+        shell: pwsh
+        run: |
+          if (!(Test-Path native/windows/publish/WARGRID.exe)) { throw 'Missing EXE' }
+          Copy-Item native/windows/publish/WARGRID.exe native/windows/publish/WARGRID-Windows-x64-preview.exe
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: WARGRID-Windows
+          path: native/windows/publish/WARGRID-Windows-x64-preview.exe
+          if-no-files-found: error
+  release:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: [android, windows]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Publish verified build outputs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          SOURCE_SHA: ${{ github.sha }}
+        run: |
+          cd dist
+          sha256sum WARGRID-Android-preview.apk WARGRID-Windows-x64-preview.exe > SHA256SUMS.txt
+          if gh release view v3.2-native-preview >/dev/null 2>&1; then
+            echo 'Release already exists; not replacing assets.'
+            exit 0
+          fi
+          gh release create v3.2-native-preview --target "$SOURCE_SHA" --prerelease --title 'WARGRID 3.2 native preview' --notes 'Standalone fullscreen clients use the same hosted WARGRID web interface. Android APK uses a temporary CI preview signing key (not an upgrade-stable production signature). Windows x64 EXE is unsigned and requires Microsoft Edge WebView2 Runtime. Device testing is not included; local data is separate between installations. Verify SHA256SUMS.txt before installing.' WARGRID-Android-preview.apk WARGRID-Windows-x64-preview.exe SHA256SUMS.txt

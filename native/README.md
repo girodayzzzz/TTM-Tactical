@@ -1,0 +1,7 @@
+# WARGRID native clients — 3.2 preview
+
+Both clients use the existing HTTPS WARGRID civil-preparedness site, not Chrome extensions. Android starts immersive, with swipe-revealed system navigation and an exit confirmation. Windows starts fullscreen, F11 toggles and Escape restores the title bar; Alt+F4 exits. No GPS, camera, microphone, or background collection permission; only Android internet access.
+
+All visible online clients refresh environmental sources in common ten-minute windows, with provider-specific timestamps and independent availability. This does not sync private workspace data between devices; each installation has a separate local browser profile. The dated country briefing is editorial, not a live feed. Native clients require internet on first launch. Android file import/export and runtime behavior require device testing; Android blob exports are not implemented in this preview. Windows requires the Evergreen WebView2 Runtime, even though the .NET executable is self-contained.
+
+Build Android with JDK and Android SDK 35 / build-tools 35.0.0 using `bash native/android/build.sh`. Windows: `dotnet publish native/windows/WARGRID.csproj -c Release -r win-x64 --self-contained true`. CI builds and verifies the APK signature, packages the EXE, and publishes a prerelease with SHA-256 checksums on main. Android uses a freshly generated test signing key; uninstall/reinstall may be required for updates. Windows is unsigned (SmartScreen may warn). Neither build is production-certified or device-tested yet. Do not bypass device security warnings.
