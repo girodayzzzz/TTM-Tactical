@@ -3,8 +3,8 @@
   "short_name": "WARGRID",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#111713",
-  "theme_color": "#111713",
+  "background_color": "#05090d",
+  "theme_color": "#05090d",
   "id": "./",
   "scope": "./",
   "icons": [
@@ -27,7 +27,7 @@
       "purpose": "any"
     }
   ],
-  "description": "Global preparedness and information workspace",
+  "description": "WARGRID Cyber Edition: environmental observations and preparedness",
   "orientation": "any",
   "categories": [
     "utilities",
