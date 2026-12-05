@@ -21,7 +21,7 @@ const base='http://127.0.0.1:8765/';
    const visible=()=>page.locator('[data-page]:not([hidden])').getAttribute('data-page');
    const fit=async(label)=>assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1),width+'px '+label+' overflow');
    assert.equal(await visible(),'home');
-   assert.equal(await page.locator('#page-home .module-tile:visible').count(),33);
+   assert.equal(await page.locator('#page-home .module-tile:visible').count(),34);
    await fit('home');
    await page.locator('#module-search').fill('radio');
    assert.equal(await page.locator('#page-home .module-tile:visible').count(),1);
@@ -56,12 +56,22 @@ const base='http://127.0.0.1:8765/';
    await page.goto(base+'?view=field-log');await page.locator('#field-log-note').fill('Check power bank');await page.locator('#field-log-form button').click();
    assert.equal(await page.locator('#field-log-list article').count(),1);
    await page.reload();assert.equal(await page.locator('#field-log-list article').count(),1);
+   await page.goto(base+'?view=readiness-desk');
+   await page.locator('#desk-task').selectOption('water');await page.locator('#desk-form button').click();
+   assert.equal(await page.locator('#desk-board .mini').count(),1);
+   await page.locator('#desk-board .mini select').selectOption('doing');
+   assert.equal(await page.locator('.desk-column:nth-child(2) .mini').count(),1);
+   await page.locator('#desk-board .mini select').selectOption('done');
+   assert.equal(await page.locator('.desk-column:nth-child(3) .mini').count(),1);
+   await page.locator('#desk-snapshot').click();assert.ok(await page.locator('#desk-history .desk-history-row').count()>=1);
+   await page.reload();assert.equal(await page.locator('.desk-column:nth-child(3) .mini').count(),1);
+   await fit('readiness desk');
    await page.locator('.brand').click();
    assert.equal(await visible(),'home');
    if(width<=1050){await page.locator('#page-select').selectOption('clock');assert.equal(await visible(),'clock');}
    else{await page.locator('#workspace-nav [data-route="clock"]').click();assert.equal(await visible(),'clock');}
    assert.deepEqual(errors,[],width+'px browser exceptions');
-   console.log(width+'px: all 34 modules, search, menu, navigation and layout passed');
+   console.log(width+'px: all 35 modules, search, menu, navigation and layout passed');
    await context.close();
   }
  }finally{await browser.close();}
