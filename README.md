@@ -1,6 +1,6 @@
 # WARGRID / TTM Tactical
 
-Global preparedness & information workspace, V5 Hybrid Edition preview.
+Global preparedness & information workspace, V6 Focus Edition preview.
 
 **Web app:** https://girodayzzzz.github.io/TTM-Tactical/
 
@@ -39,3 +39,7 @@ Ten new routed modules: emergency quick access, offline guidance/cache check/pri
 ### V5 Hybrid Edition
 
 Unified graphite, field-olive and mint interface, route-specific icons, a responsive collapsible menu, local module search, and a UTC header clock. All 30 routes are retained; existing workspace data and provider refresh behavior are unchanged. Browser layout checks cover 320, 390, 768 and 1440 pixel widths. Native preview clients display this same hosted interface with matching shell colors.
+
+### V6 Focus Edition
+
+Four additional workspaces: Focus Console (local favorites and amber/compact preferences), world environmental events (USGS M4.5+, NASA EONET and GDACS, 24/48-hour windows, 15-degree count cells; source records may duplicate), timestamped household field log (workspace backup), and local diagnostics. All new modules share the existing refresh cycle; no background operation. Coarse natural hazard records may be cached temporarily on-device; exact locations and provider titles are not retained. Country humanitarian context is separately dated, not a live incident feed. Land outline: Natural Earth public-domain 1:110m.

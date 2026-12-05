@@ -1,3 +1,3 @@
 const test=require('node:test'),assert=require('node:assert/strict'),{pages,routeFor}=require('../routes.js');
-test('all 30 modules have separate linkable routes',()=>{assert.equal(Object.keys(pages).length,30);for(const key of Object.keys(pages))assert.equal(routeFor('?view='+key),key);});
+test('all 34 modules have separate linkable routes',()=>{assert.equal(Object.keys(pages).length,34);for(const key of Object.keys(pages))assert.equal(routeFor('?view='+key),key);});
 test('legacy anchors and invalid routes remain safe',()=>{assert.equal(routeFor('#emergency-heading'),'emergency');assert.equal(routeFor('#weather'),'weather');assert.equal(routeFor('?view=constructor'),'home');assert.equal(routeFor('?view=__proto__'),'home');assert.equal(routeFor('?view=unknown'),'home');});
