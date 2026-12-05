@@ -11,6 +11,8 @@ jobs:
   android:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    outputs:
+      signing: ${{ steps.sign.outputs.mode }}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -34,7 +36,13 @@ jobs:
           set -o pipefail
           sdkmanager --sdk_root="$SDK" 'platforms;android-35' 'build-tools;35.0.0'
 
-      - name: Build and verify signed preview APK
+      - name: Build and verify signed APK
+        id: sign
+        env:
+          WARGRID_ANDROID_KEYSTORE_B64: ${{ github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && secrets.WARGRID_ANDROID_KEYSTORE_B64 || '' }}
+          WARGRID_ANDROID_KEY_PASSWORD: ${{ github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && secrets.WARGRID_ANDROID_KEY_PASSWORD || '' }}
+          WARGRID_ANDROID_CERT_SHA256: ${{ github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.WARGRID_ANDROID_CERT_SHA256 || '' }}
+          WARGRID_ANDROID_SIGNING_REQUIRED: ${{ github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.WARGRID_ANDROID_SIGNING_REQUIRED || 'false' }}
         run: bash native/android/build.sh
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
@@ -44,6 +52,11 @@ jobs:
   windows:
     runs-on: windows-latest
     timeout-minutes: 20
+    permissions:
+      contents: read
+      id-token: write
+    outputs:
+      signing: ${{ steps.verify.outputs.mode }}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -55,6 +68,37 @@ jobs:
         run: |
           if (!(Test-Path native/windows/publish/WARGRID.exe)) { throw 'Missing EXE' }
           Copy-Item native/windows/publish/WARGRID.exe native/windows/publish/WARGRID-Windows-x64-preview.exe
+      - name: Azure login (production signing only)
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.WARGRID_WINDOWS_SIGNING_REQUIRED == 'true'
+        uses: azure/login@a641126d1b8aa4d1fa005f4f92df94a3a4c4c906
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      - name: Sign Windows executable with Azure Artifact Signing
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.WARGRID_WINDOWS_SIGNING_REQUIRED == 'true'
+        uses: azure/artifact-signing-action@c7ab2a863ab5f9a846ddb8265964877ef296ee82
+        with:
+          endpoint: ${{ vars.WARGRID_SIGNING_ENDPOINT }}
+          signing-account-name: ${{ vars.WARGRID_SIGNING_ACCOUNT }}
+          certificate-profile-name: ${{ vars.WARGRID_SIGNING_PROFILE }}
+          files: ${{ github.workspace }}\native\windows\publish\WARGRID-Windows-x64-preview.exe
+          file-digest: SHA256
+          timestamp-rfc3161: http://timestamp.acs.microsoft.com
+          timestamp-digest: SHA256
+      - name: Verify Windows signature
+        id: verify
+        shell: pwsh
+        env:
+          REQUIRED: ${{ github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.WARGRID_WINDOWS_SIGNING_REQUIRED || 'false' }}
+        run: |
+          $signature = Get-AuthenticodeSignature native/windows/publish/WARGRID-Windows-x64-preview.exe
+          if ($env:REQUIRED -eq 'true') {
+            if ($signature.Status -ne 'Valid' -or !$signature.TimeStamperCertificate) { throw 'Trusted timestamped signature required' }
+            "mode=trusted" >> $env:GITHUB_OUTPUT
+          } else {
+            "mode=unsigned" >> $env:GITHUB_OUTPUT
+          }
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: WARGRID-Windows
@@ -76,6 +120,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           SOURCE_SHA: ${{ github.sha }}
+          ANDROID_SIGNING: ${{ needs.android.outputs.signing }}
+          WINDOWS_SIGNING: ${{ needs.windows.outputs.signing }}
         run: |
           cd dist
           sha256sum WARGRID-Android-preview.apk WARGRID-Windows-x64-preview.exe > SHA256SUMS.txt
@@ -84,4 +130,7 @@ jobs:
             echo 'Release already exists; not replacing assets.'
             exit 0
           fi
-          gh release create "$TAG" --target "$SOURCE_SHA" --prerelease --title "WARGRID native preview build $GITHUB_RUN_NUMBER" --notes 'Standalone fullscreen clients use the same hosted WARGRID web interface. Android APK uses a temporary CI preview signing key (not an upgrade-stable production signature). Windows x64 EXE is unsigned and requires Microsoft Edge WebView2 Runtime. Device testing is not included; local data is separate between installations. Verify SHA256SUMS.txt before installing.' WARGRID-Android-preview.apk WARGRID-Windows-x64-preview.exe SHA256SUMS.txt
+          [[ "$ANDROID_SIGNING" =~ ^(stable|preview)$ && "$WINDOWS_SIGNING" =~ ^(trusted|unsigned)$ ]] || exit 1
+          printf 'WARGRID signing: android=%s windows=%s\n\n' "$ANDROID_SIGNING" "$WINDOWS_SIGNING" > release-notes.txt
+          printf '%s\n' 'Standalone clients use the hosted web interface. Older preview APKs may require one reinstall when moving to stable signing. Windows requires Edge WebView2 Runtime. Device testing is not included. Verify SHA256SUMS.txt and respect system security warnings.' >> release-notes.txt
+          gh release create "$TAG" --target "$SOURCE_SHA" --prerelease --title "WARGRID native preview build $GITHUB_RUN_NUMBER" --notes-file release-notes.txt WARGRID-Android-preview.apk WARGRID-Windows-x64-preview.exe SHA256SUMS.txt
