@@ -265,3 +265,11 @@ footer{border-top:1px solid var(--line);padding-top:17px;margin-top:28px;color:v
 .native-check-shortcut{min-height:40px;font-size:12px;padding:7px 10px}
 #native-installed-card{margin:12px 0}
 @media(min-width:1051px) and (max-width:1250px){header:has(.native-check-shortcut:not([hidden])) .header-right>span.pill:last-child{display:none}}
+
+/* V6.4 geographic and scenic viewing controls */
+.map-geographic-labels{paint-order:stroke;stroke:#081715;stroke-width:2px;stroke-linejoin:round;font-weight:700;pointer-events:none}
+.world-map svg{max-height:70vh}
+.camera-preview{width:min(900px,94vw);max-height:90vh;overflow:auto;padding:16px;background:var(--panel);color:var(--text);border:1px solid var(--border);border-radius:8px}
+.camera-preview::backdrop{background:#000b}
+.camera-preview img{display:block;max-width:100%;max-height:68vh;margin:auto;object-fit:contain}
+.camera-grid .media-card button{margin-top:10px}
