@@ -23,3 +23,7 @@ This is not an official warning system or certified emergency tool. No native AP
 ### Native clients (3.2 preview)
 
 See [native client documentation](native/README.md) and [official releases](https://github.com/girodayzzzz/TTM-Tactical/releases). Android APK and Windows x64 EXE use the same hosted interface and coordinated 10-minute environmental update windows.
+
+### Dedicated workspace screens (3.3)
+
+Each module has its own shareable `?view=...` URL with browser history and mobile navigation. All screens share the same data refresh session and local workspace, so switching between them does not reload feeds or reset selections.
